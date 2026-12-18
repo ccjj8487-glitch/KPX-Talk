@@ -223,9 +223,9 @@
 
                 <!-- 연결 / 분리 추가 -->
                 <div class="grid grid-cols-2 gap-2.5">
-                    <div class="p-2.5 bg-slate-900 rounded-xl border border-slate-700">
+                    <div class="p-2.5 bg-slate-900 rounded-xl border border-slate-700 flex flex-col">
                         <label class="block text-emerald-400 text-[11px] font-extrabold mb-2 text-center">계통 연결 추가</label>
-                        <div class="flex flex-col gap-1.5">
+                        <div class="flex-1 flex flex-col justify-between gap-1.5">
                             <button onclick="gAddConnect('GT1')" id="lbl-conn-gt1" class="py-2 bg-slate-800 border border-slate-600 rounded-lg text-[11px] font-bold text-slate-200 active:scale-95">11GT 연결</button>
                             <button onclick="gAddConnect('GT2')" id="lbl-conn-gt2" class="py-2 bg-slate-800 border border-slate-600 rounded-lg text-[11px] font-bold text-slate-200 active:scale-95">12GT 연결</button>
                             <button onclick="gAddConnect('ST')" id="lbl-conn-st" class="py-2 bg-slate-800 border border-slate-600 rounded-lg text-[11px] font-bold text-slate-200 active:scale-95">10ST 연결</button>
@@ -238,6 +238,7 @@
                             <button onclick="gAddSeparateSingle('GT1')" id="lbl-sep-gt1" class="py-2 bg-slate-800 border border-slate-600 rounded-lg text-[11px] font-bold text-slate-200 active:scale-95">11GT 분리</button>
                             <button onclick="gAddSeparateSingle('GT2')" id="lbl-sep-gt2" class="py-2 bg-slate-800 border border-slate-600 rounded-lg text-[11px] font-bold text-slate-200 active:scale-95">12GT 분리</button>
                             <button onclick="gAddSeparateSingle('ST')" id="lbl-sep-st" class="py-2 bg-slate-800 border border-slate-600 rounded-lg text-[11px] font-bold text-slate-200 active:scale-95">10ST 분리</button>
+                            <button onclick="gAddSeparateBoth()" id="lbl-sep-both" class="py-2 bg-rose-950/50 border border-rose-500/40 rounded-lg text-[11px] font-extrabold text-rose-300 active:scale-95">11,12GT 동시분리</button>
                         </div>
                     </div>
                 </div>
@@ -528,6 +529,7 @@
             document.getElementById('lbl-sep-gt1').innerText  = `${gt1} 분리`;
             document.getElementById('lbl-sep-gt2').innerText  = `${gt2} 분리`;
             document.getElementById('lbl-sep-st').innerText   = `${st} 분리`;
+            document.getElementById('lbl-sep-both').innerText = block === '1' ? '11,12GT 동시분리' : '21,22GT 동시분리';
 
             if(!silent) saveLocal();
         }
@@ -764,6 +766,15 @@
             const name = getGTargetName(type);
             appendGridMemo(`${time} #${name} 계통분리`);
             showToast(`${time} #${name} 분리 추가`);
+        }
+
+        function gAddSeparateBoth() {
+            onTimeBlur('g');
+            const time = document.getElementById('g-time').value;
+            if(!time) return;
+            const bothName = currentBlock === '1' ? '11,12GT' : '21,22GT';
+            appendGridMemo(`${time} #${bothName} 계통분리`);
+            showToast(`${time} #${bothName} 분리 추가`);
         }
 
         function gAddAgc(mode) {
